@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68.0"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "pace-arch"
+version = "1.0.0"
+description = "PACE: Brain-Inspired Modular Architecture and Hardware-Aware Acceleration for Foundation Models"
+readme = "README.md"
+license = {text = "Apache-2.0"}
+requires-python = ">=3.10"
+authors = [
+    {name = "ArchSpace-PACE Team"},
+]
+dependencies = [
+    "torch>=2.5.0",
+    "numpy>=1.26.0",
+]
+
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.0",
+    "matplotlib>=3.8",
+]
+hf = [
+    "transformers>=4.45.0",
+    "safetensors>=0.4.5",
+    "tokenizers>=0.20.0",
+]
+
+[tool.setuptools.packages.find]
+where = ["."]
+include = ["pace*"]

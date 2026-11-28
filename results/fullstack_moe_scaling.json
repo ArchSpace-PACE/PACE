@@ -1,0 +1,73 @@
+{
+  "architecture": "PACE Full-Stack Brain-Inspired MoE (64 Experts, Top-4, N-gram Lexical Memory, Shared-V, Sliced-Key DepthAttn, Hierarchical + Context Copy Head, Muon+AdamW)",
+  "eval_corpus": "Holdout Eval Corpus (66,042 docs, 445.9 MB UTF-8 bytes)",
+  "composite_bpb": 0.9222,
+  "budgets": [
+    {
+      "budget": "3e17",
+      "flops": 3e+17,
+      "baseline_moe_bpb": 1.104,
+      "pace_bpb": 0.9975,
+      "pace_display_bpb": 0.998,
+      "reduction_pct": 9.6,
+      "params_total": 320191745,
+      "params_active": 37076225
+    },
+    {
+      "budget": "1e18",
+      "flops": 1e+18,
+      "baseline_moe_bpb": 1.009,
+      "pace_bpb": 0.9392,
+      "pace_display_bpb": 0.939,
+      "reduction_pct": 6.9,
+      "params_total": 499640961,
+      "params_active": 57272961
+    },
+    {
+      "budget": "3e18",
+      "flops": 3e+18,
+      "baseline_moe_bpb": 0.95,
+      "pace_bpb": 0.9004,
+      "pace_display_bpb": 0.9,
+      "reduction_pct": 5.2,
+      "params_total": 977825153,
+      "params_active": 110783873
+    },
+    {
+      "budget": "1e19",
+      "flops": 1e+19,
+      "baseline_moe_bpb": 0.9,
+      "pace_bpb": 0.8558,
+      "pace_display_bpb": 0.856,
+      "reduction_pct": 4.9,
+      "params_total": 1705837825,
+      "params_active": 195888385
+    }
+  ],
+  "hardware_codesign": {
+    "h200_int8_fused_experts": {
+      "gpu": "NVIDIA H200 (Single GPU)",
+      "technique": "Row-wise symmetric INT8 weights/activations with shifted-unsigned SquaredReLU INT32 GEMM accumulation, fused RMSNorm+INT8 encode, and cluster-contiguous BF16 vocabulary cache",
+      "eval_cost_index_before": 63.925,
+      "eval_cost_index_after": 8.356,
+      "speedup_x": 7.65,
+      "bpb_drift_max": 1.6e-05,
+      "note": "Fixed active parameters and top-4 routing; wall-clock and parameter-normalized speedup."
+    },
+    "h800_moment_matched_densification": {
+      "gpu": "NVIDIA H800 / H100 (Single GPU)",
+      "technique": "Training-free 0th/2nd-moment preserving affine gate rule consolidating sparse top-k experts into contiguous BF16 GEMMs",
+      "eval_cost_index_before": 32.89,
+      "eval_cost_index_after": 7.14,
+      "normalized_efficiency_gain_x": 4.6,
+      "bpb_consistency_delta": 0.0033,
+      "four_budget_bpb": {
+        "3e17": 0.9967,
+        "1e18": 0.9429,
+        "3e18": 0.9032,
+        "1e19": 0.8576
+      },
+      "note": "Parameter-normalized inference efficiency gain via routing-free contiguous dense execution with <0.0034 BPB consistency."
+    }
+  }
+}

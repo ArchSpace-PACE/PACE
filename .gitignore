@@ -1,0 +1,32 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+build/
+dist/
+.venv/
+
+# Training / evaluation artifacts & checkpoints
+data/
+runs/
+checkpoints/
+outputs/
+output/
+*.pt
+*.pth
+*.safetensors
+*.bin
+*.tar
+*.tar.*
+*.zip
+*.zip.*
+*.log
+*.jsonl
+
+# OS / editors
+.DS_Store
+.vscode/
+.idea/

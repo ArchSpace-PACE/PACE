@@ -1,0 +1,59 @@
+{
+  "gpu": "NVIDIA H800",
+  "torch_version": "2.8.0+cu128",
+  "fa3_sm90_bf16_all_passed": true,
+  "fa3_head_dims_enabled": [
+    64,
+    128,
+    256
+  ],
+  "fa3_split_k_enabled": true,
+  "dolma_corpus_bpb_drift_threshold": 0.0005,
+  "dolma_corpus_checks": [
+    {
+      "variant": "full",
+      "abs_bpb_drift": 8.75e-06,
+      "passed": true,
+      "backbone": "internlm3",
+      "display_name": "InternLM3"
+    },
+    {
+      "variant": "full",
+      "abs_bpb_drift": 3.02e-06,
+      "passed": true,
+      "backbone": "qwen3.5-0.8b",
+      "display_name": "Qwen3.5-0.8B"
+    },
+    {
+      "variant": "full",
+      "abs_bpb_drift": 3.34e-06,
+      "passed": true,
+      "backbone": "intern-s1-pro",
+      "display_name": "Intern-S1-Pro"
+    },
+    {
+      "variant": "full",
+      "abs_bpb_drift": 1.41e-05,
+      "passed": true,
+      "backbone": "glm-5.3-flash",
+      "display_name": "GLM-5.3-Flash"
+    },
+    {
+      "variant": "baseline",
+      "abs_bpb_drift": 1.92e-05,
+      "passed": true,
+      "backbone": "qwen3.8-flash-next",
+      "display_name": "Qwen3.8-Flash-Next"
+    },
+    {
+      "variant": "full",
+      "abs_bpb_drift": 4.48e-06,
+      "passed": true,
+      "backbone": "qwen3.8-flash-next",
+      "display_name": "Qwen3.8-Flash-Next"
+    }
+  ],
+  "max_observed_bpb_drift": 1.92e-05,
+  "all_24_variants_zero_fallback": true,
+  "corpus": "Dolma3 Holdout (8192 context)"
+}
