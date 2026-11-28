@@ -40,6 +40,10 @@ TEAL_FILL = "#E7F5F2"
 AMBER = "#C86D10"
 AMBER_EDGE = "#8C4A08"
 AMBER_FILL = "#FEF6EA"
+ROSE_BG = "#FAF5F5"
+ROSE_EDGE = "#C48B8B"
+ROSE_INK = "#8F5353"
+ROSE_BAR = "#D69494"
 
 CRIMSON = "#C93B3B"
 SLATE = "#64748B"
@@ -231,159 +235,269 @@ def build_hero_teaser(cross: dict, scaling: dict, lang: str, has_euro: bool, cjk
     apply_style(lang, has_euro, cjk_family)
     zh = lang == "zh"
 
-    fig = plt.figure(figsize=(6.875, 4.55))
+    fig = plt.figure(figsize=(6.875, 4.45))
 
-    # Top row: Visual Brain-to-Silicon Hero Centerpiece (a)
-    ax_top = fig.add_axes([0.012, 0.452, 0.976, 0.534])
+    # Top row: Authentic CVPR/NeurIPS contrast & brain-inspired modular architecture (a)
+    ax_top = fig.add_axes([0.012, 0.450, 0.976, 0.538])
     ax_top.set_xlim(0, 1)
     ax_top.set_ylim(0, 1)
     ax_top.axis("off")
 
-    # Crisp pure-white gallery canvas + refined top header bar
-    rounded_box(ax_top, 0.0, 0.0, 1.0, 1.0, fc="#FFFFFF", ec=CARD_EDGE, lw=0.85, radius=0.016, zorder=1)
-    rounded_box(ax_top, 0.0, 0.875, 1.0, 0.125, fc=CARD_BG, ec=CARD_EDGE, lw=0.75, radius=0.014, zorder=2)
-
-    # PACE brand pill + title in header
-    rounded_box(ax_top, 0.012, 0.896, 0.068, 0.082, fc=OURS, ec=OURS_EDGE, lw=0.7, radius=0.010, zorder=3)
+    # Outer clean white rounded container (mirroring Nested-MoE Fig. 1)
+    rounded_box(ax_top, 0.0, 0.0, 1.0, 1.0, fc="#FFFFFF", ec=CARD_EDGE, lw=0.85, radius=0.014, zorder=1)
     ax_top.text(
-        0.046, 0.937, "PACE", transform=ax_top.transAxes, ha="center", va="center",
-        fontsize=6.8, fontweight="bold", color="white", zorder=4,
-    )
-    ax_top.text(
-        0.090, 0.937,
-        "(a) 脑启发模块化架构与软硬协同底座" if zh else "(a) Brain-Inspired Modular Architecture & Hardware Co-Design",
+        0.014, 0.940,
+        "(a) 现有主流基线 vs. PACE 脑启发模块化架构" if zh else "(a) Standard Backbones vs. PACE Brain-Inspired Modular Architecture",
         transform=ax_top.transAxes, ha="left", va="center",
-        fontsize=7.3, fontweight="bold", color=INK, zorder=4,
+        fontsize=7.35, fontweight="bold", color=INK, zorder=4,
     )
     delta_pill(
-        ax_top, 0.988, 0.937,
-        "5 大开源架构 BPB 降 5.5%-12.8% | H800 无损提速 8.8-10.7x" if zh else "5 Open Backbones: -5.5% to -12.8% BPB | 8.8-10.7x Lossless",
-        tone="ours", ha="right", fs=5.65,
+        ax_top, 0.986, 0.940,
+        "5 大开源架构 BPB 降 5.5%-12.8% | 无损提速 8.8-10.7x" if zh else "5/5 Open Backbones: -5.5% to -12.8% BPB | 8.8-10.7x Lossless",
+        tone="ours", ha="right", fs=5.6,
     )
 
-    # Embed high-resolution transparent Brain -> Modular Blocks -> Hopper Silicon artwork
-    banner_path = ASSETS / "pace_brain_banner.png"
-    banner_img = plt.imread(banner_path)
-    img_x0, img_y0, img_w, img_h = 0.014, 0.125, 0.618, 0.730
-    ax_top.imshow(
-        banner_img,
-        extent=(img_x0, img_x0 + img_w, img_y0, img_y0 + img_h),
-        aspect="auto",
-        interpolation="lanczos",
-        zorder=3,
-    )
-
-    # 2 clean anatomical callout pins on the biological brain (open white space only)
-    # 1) Upper Neocortex -> Cortical Columns & Dendritic Gating
-    ax_top.annotate(
-        "皮层分区 · 树突门控" if zh else "Cortical Columns & Dendritic Gate",
-        xy=(img_x0 + 0.215 * img_w, img_y0 + 0.76 * img_h),
-        xytext=(img_x0 + 0.185 * img_w, 0.818),
-        ha="center", va="center", fontsize=5.55, fontweight="bold", color=OURS_EDGE, zorder=6,
-        bbox=dict(boxstyle="round,pad=0.18,rounding_size=0.14", facecolor=OURS_FILL, edgecolor=OURS, linewidth=0.65),
-        arrowprops=dict(arrowstyle="-|>", mutation_scale=6.0, color=OURS, lw=0.75, shrinkA=2.0, shrinkB=2.0),
-    )
-    # 2) Inner Hippocampus -> Multi-Timescale Memory
-    ax_top.annotate(
-        "海马体持续与快权重记忆" if zh else "Hippocampal Persistent Memory",
-        xy=(img_x0 + 0.235 * img_w, img_y0 + 0.45 * img_h),
-        xytext=(img_x0 + 0.125 * img_w, 0.172),
-        ha="center", va="center", fontsize=5.55, fontweight="bold", color=TEAL_EDGE, zorder=6,
-        bbox=dict(boxstyle="round,pad=0.18,rounding_size=0.14", facecolor=TEAL_FILL, edgecolor=TEAL, linewidth=0.65),
-        arrowprops=dict(arrowstyle="-|>", mutation_scale=6.0, color=TEAL, lw=0.75, shrinkA=2.0, shrinkB=2.5, connectionstyle="arc3,rad=0.18"),
-    )
-
-    # Subtle stage footers under artwork (wide breathing spacing, zero overlap, Eurostile-safe glyphs)
-    stages = (
-        (0.125, OURS_EDGE,
-         "1. 脑机制启发" if zh else "1. Brain Inspiration",
-         "皮层分区 · 树突门控 · 海马记忆" if zh else "Cortical | Dendritic | Hippocampal"),
-        (0.330, TEAL_EDGE,
-         "2. 模块化插件" if zh else "2. Modular Plug-Ins",
-         "跨层聚合 · 快权重 · 稀疏 MoE" if zh else "DepthAttn | Fast-Weight | MoE"),
-        (0.525, AMBER_EDGE,
-         "3. Hopper 软硬协同" if zh else "3. Hopper Co-Design",
-         "CUDA Graph · FA3 · INT8" if zh else "CUDA Graph | FA3 | INT8"),
-    )
-    for sx, scol, stitle, ssub in stages:
-        ax_top.text(sx, 0.088, stitle, transform=ax_top.transAxes, ha="center", va="center",
-                    fontsize=5.85, fontweight="bold", color=scol, zorder=5)
-        ax_top.text(sx, 0.038, ssub, transform=ax_top.transAxes, ha="center", va="center",
-                    fontsize=5.5, color=MUTED, zorder=5)
-
-    # Right column: 5 sleek official backbone cards aligned precisely to the 5 stream needle tips
-    stream_specs = [
-        ("internlm3", "InternLM3", "GQA", "-6.8%", 0.775, True),
-        ("qwen3.5-0.8b", "Qwen3.5-0.8B", "3:1 GDN", "-5.5%", 0.662, True),
-        ("intern-s1-pro", "Intern-S1-Pro", "64E MoE", "-8.9%", 0.542, False),
-        ("glm-5.3-flash", "GLM-5.3-Flash", "KDA+MLA", "-12.8%", 0.422, False),
-        ("qwen3.8-flash-next", "Qwen3.8-Flash-Next", "128E MoE", "-7.0%", 0.305, False),
-    ]
-    cx0, cw, ch = 0.644, 0.342, 0.068
+    # ---- LEFT COLUMN (x: 0.014..0.238): Baseline & Naive Add-On Contrast Cards ----
+    # 1) Top-left neutral slate card: Standard Backbones
+    rounded_box(ax_top, 0.014, 0.468, 0.224, 0.410, fc=CARD_BG, ec=SLATE, lw=0.85, radius=0.012, zorder=2)
     ax_top.text(
-        cx0, 0.835,
-        "5 大主流开源架构实测 (Val BPB)" if zh else "5 Frontier Open Backbones (Val BPB)",
-        transform=ax_top.transAxes, ha="left", va="center", fontsize=5.85, fontweight="bold", color=INK, zorder=5,
+        0.126, 0.832,
+        "现有主流基线" if zh else "Standard Backbones",
+        transform=ax_top.transAxes, ha="center", va="center",
+        fontsize=6.15, fontweight="bold", color=INK, zorder=4,
     )
-    # Vector color swatches for Dense / Sparse MoE (zero missing font glyphs)
-    rounded_box(ax_top, cx0, 0.774, 0.011, 0.025, fc=TEAL, ec=TEAL_EDGE, lw=0.45, radius=0.002, zorder=5)
-    ax_top.text(cx0 + 0.016, 0.786, "Dense", transform=ax_top.transAxes, ha="left", va="center",
-                fontsize=5.55, fontweight="bold", color=TEAL_EDGE, zorder=5)
-    rounded_box(ax_top, cx0 + 0.095, 0.774, 0.011, 0.025, fc=OURS, ec=OURS_EDGE, lw=0.45, radius=0.002, zorder=5)
-    ax_top.text(cx0 + 0.111, 0.786, "Sparse MoE", transform=ax_top.transAxes, ha="left", va="center",
-                fontsize=5.55, fontweight="bold", color=OURS_EDGE, zorder=5)
-
-    for _, disp, arch_tag, gain_str, y_frac, is_dense in stream_specs:
-        yc = img_y0 + y_frac * img_h
-        yb = yc - ch / 2.0
-        accent = TEAL if is_dense else OURS
-        edge = TEAL_EDGE if is_dense else OURS_EDGE
-        fill = TEAL_FILL if is_dense else OURS_FILL
-        # Card background
-        rounded_box(ax_top, cx0, yb, cw, ch, fc="#FFFFFF", ec=edge, lw=0.72, radius=0.008, zorder=4)
-        # Left color bar
-        rounded_box(ax_top, cx0, yb, 0.008, ch, fc=accent, ec=accent, lw=0.2, radius=0.004, zorder=5)
-        # Stream-tip anchor dot
-        ax_top.scatter([cx0], [yc], s=10, facecolor=accent, edgecolor="white", linewidth=0.5, zorder=6)
-        # Model name + arch tag
-        ax_top.text(
-            cx0 + 0.016, yc, disp, transform=ax_top.transAxes, ha="left", va="center",
-            fontsize=5.65, fontweight="bold", color=INK, zorder=6,
+    # Mini schematic: 4 hatched static layers on left
+    for li in range(4):
+        ly = 0.745 - li * 0.056
+        ax_top.add_patch(
+            FancyBboxPatch(
+                (0.026, ly), 0.076, 0.040,
+                boxstyle="round,pad=0.0,rounding_size=0.005",
+                facecolor=BASELINE_GRAY, edgecolor=DARK_BORDER, linewidth=0.6, hatch="///", zorder=3,
+            )
         )
-        ax_top.text(
-            cx0 + cw - 0.088, yc, arch_tag, transform=ax_top.transAxes, ha="right", va="center",
-            fontsize=5.5, color=MUTED, zorder=6,
-        )
-        # Highlight gain pill on right
-        rounded_box(ax_top, cx0 + cw - 0.080, yb + 0.010, 0.072, ch - 0.020, fc=fill, ec=accent, lw=0.55, radius=0.006, zorder=5)
-        ax_top.text(
-            cx0 + cw - 0.044, yc, gain_str, transform=ax_top.transAxes, ha="center", va="center",
-            fontsize=5.55, fontweight="bold", color=edge, zorder=6,
-        )
+    ax_top.text(0.064, 0.545, "固定堆叠层" if zh else "Static Layers", transform=ax_top.transAxes,
+                ha="center", va="center", fontsize=5.5, color=MUTED, zorder=4)
+    # Mini boxed inset on right: 4x extrapolation drift curve
+    rounded_box(ax_top, 0.114, 0.578, 0.112, 0.205, fc="#FFFFFF", ec=CARD_EDGE, lw=0.65, radius=0.006, zorder=3)
+    ax_top.plot([0.122, 0.218], [0.640, 0.640], color=OURS, lw=0.9, ls="--", zorder=4)
+    ax_top.plot([0.122, 0.155, 0.188, 0.218], [0.645, 0.665, 0.705, 0.755], color=AMBER, lw=1.3, zorder=5)
+    ax_top.scatter([0.218], [0.755], s=10, facecolor="white", edgecolor=AMBER, lw=0.9, zorder=6)
+    ax_top.text(0.170, 0.545, "长窗外推退化" if zh else "4x Extrap. Drift", transform=ax_top.transAxes,
+                ha="center", va="center", fontsize=5.5, color=AMBER_EDGE, fontweight="bold", zorder=4)
+    ax_top.text(0.126, 0.496, "固化架构先验 | 推理 12-34 ms" if zh else "Rigid Priors | 12-34 ms Eager",
+                transform=ax_top.transAxes, ha="center", va="center", fontsize=5.5, color=MUTED, zorder=4)
 
-    # Bottom-right KPI callout strip directly under the 5 backbone cards
-    kpi_y, kpi_h = 0.030, 0.215
-    kpi_w = (cw - 0.012) / 2.0
-    # KPI 1: H800 Lossless Decode
-    rounded_box(ax_top, cx0, kpi_y, kpi_w, kpi_h, fc=TEAL_FILL, ec=TEAL, lw=0.72, radius=0.010, zorder=4)
-    ax_top.text(cx0 + kpi_w / 2.0, kpi_y + 0.148, "8.8–10.7×", transform=ax_top.transAxes,
-                ha="center", va="center", fontsize=8.0, fontweight="bold", color=TEAL_EDGE, zorder=5)
-    ax_top.text(cx0 + kpi_w / 2.0, kpi_y + 0.062,
-                "H800 无损解码提速\n漂移 <= 1.9e-5" if zh else "H800 Lossless Decode\nDrift <= 1.9e-5",
-                transform=ax_top.transAxes, ha="center", va="center", fontsize=5.5, color=INK, linespacing=1.18, zorder=5)
-    # KPI 2: Full-Scale MoE + Hardware
-    k2x = cx0 + kpi_w + 0.012
-    rounded_box(ax_top, k2x, kpi_y, kpi_w, kpi_h, fc=AMBER_FILL, ec=AMBER, lw=0.72, radius=0.010, zorder=4)
-    ax_top.text(k2x + kpi_w / 2.0, kpi_y + 0.148, "7.65× / 4.60×", transform=ax_top.transAxes,
-                ha="center", va="center", fontsize=7.6, fontweight="bold", color=AMBER_EDGE, zorder=5)
-    ax_top.text(k2x + kpi_w / 2.0, kpi_y + 0.062,
-                "H200 INT8 / H800 稠密化\n四档综合 0.9222 BPB" if zh else "H200 INT8 / H800 Densify\nComp. 0.9222 BPB",
-                transform=ax_top.transAxes, ha="center", va="center", fontsize=5.5, color=INK, linespacing=1.18, zorder=5)
+    # 2) Bottom-left calm desaturated-rose card: Naive Modular Add-Ons
+    rounded_box(ax_top, 0.014, 0.032, 0.224, 0.408, fc=ROSE_BG, ec=ROSE_EDGE, lw=0.95, radius=0.012, zorder=2)
+    ax_top.text(
+        0.126, 0.394,
+        "直接叠加模块 (未优化)" if zh else "Naive Modular Add-Ons",
+        transform=ax_top.transAxes, ha="center", va="center",
+        fontsize=6.05, fontweight="bold", color=ROSE_INK, zorder=4,
+    )
+    # Mini boxed bar comparison inset: Eager baseline vs Naive Add-on overhead
+    rounded_box(ax_top, 0.026, 0.130, 0.200, 0.218, fc="#FFFFFF", ec=ROSE_EDGE, lw=0.65, radius=0.006, zorder=3)
+    # Bar 1: Native baseline eager (12-34 ms)
+    ax_top.add_patch(
+        FancyBboxPatch(
+            (0.036, 0.268), 0.062, 0.052,
+            boxstyle="round,pad=0.0,rounding_size=0.004",
+            facecolor=BASELINE_GRAY, edgecolor=DARK_BORDER, lw=0.6, hatch="///", zorder=4,
+        )
+    )
+    ax_top.text(0.104, 0.294, "12-34 ms", transform=ax_top.transAxes, ha="left", va="center",
+                fontsize=5.5, color=MUTED, zorder=5)
+    # Bar 2: Unoptimized modular add-on (32-44 ms)
+    ax_top.add_patch(
+        FancyBboxPatch(
+            (0.036, 0.188), 0.108, 0.052,
+            boxstyle="round,pad=0.0,rounding_size=0.004",
+            facecolor=ROSE_BAR, edgecolor=ROSE_INK, lw=0.65, hatch="///", zorder=4,
+        )
+    )
+    ax_top.text(0.150, 0.214, "32-44 ms", transform=ax_top.transAxes, ha="left", va="center",
+                fontsize=5.5, fontweight="bold", color=ROSE_INK, zorder=5)
+    ax_top.text(0.126, 0.152, "未优化解码延迟" if zh else "Eager Decode Latency", transform=ax_top.transAxes,
+                ha="center", va="center", fontsize=5.5, color=MUTED, zorder=5)
+    ax_top.text(0.126, 0.076, "内核碎片多 | 时延开销大" if zh else "Kernel Overhead at Decode",
+                transform=ax_top.transAxes, ha="center", va="center", fontsize=5.6, fontweight="bold", color=ROSE_INK, zorder=4)
 
-    # Bottom row: 3 quantitative panels (b), (c), (d) — exact preserved physical size (1.38 in height)
-    ax_b = fig.add_axes([0.056, 0.089, 0.258, 0.303])
-    ax_c = fig.add_axes([0.382, 0.089, 0.266, 0.303])
-    ax_d = fig.add_axes([0.718, 0.089, 0.268, 0.303])
+    # ---- RIGHT HERO CONTAINER (x: 0.250..0.986): PACE (Ours) ----
+    rounded_box(ax_top, 0.250, 0.032, 0.736, 0.846, fc="#FFFFFF", ec=OURS, lw=1.35, radius=0.013, zorder=2)
+    ax_top.text(
+        0.264, 0.834,
+        "本项目 PACE：脑启发模块化架构 + Hopper 软硬协同" if zh else "PACE (Ours): Brain-Inspired Plug-and-Play + Hopper Co-Design",
+        transform=ax_top.transAxes, ha="left", va="center",
+        fontsize=6.45, fontweight="bold", color=OURS_EDGE, zorder=4,
+    )
+    delta_pill(
+        ax_top, 0.974, 0.834,
+        "单步 3.0-4.7 ms | 漂移 <= 1.9e-5" if zh else "3.0-4.7 ms/tok | Drift <= 1.9e-5",
+        tone="teal", ha="right", fs=5.55,
+    )
+
+    # ---- Sub-Card 1 (x: 0.262..0.520): Brain-Inspired Priors with Flat CVPR Vector Brain ----
+    rounded_box(ax_top, 0.262, 0.376, 0.258, 0.412, fc="#FFFFFF", ec=OURS, lw=0.88, radius=0.010, zorder=3)
+    rounded_box(ax_top, 0.262, 0.720, 0.258, 0.068, fc=OURS_FILL, ec=OURS, lw=0.72, radius=0.008, zorder=4)
+    ax_top.text(
+        0.391, 0.754,
+        "1. 脑机制启发先验" if zh else "1. Brain-Inspired Priors",
+        transform=ax_top.transAxes, ha="center", va="center",
+        fontsize=5.85, fontweight="bold", color=OURS_EDGE, zorder=5,
+    )
+    # Place crisp flat 2D vector brain (aspect=1.153) on left half of Sub-Card 1
+    brain_img = plt.imread(ASSETS / "pace_brain_vector.png")
+    # ax_top aspect = 6.710 / 2.394 = 2.803 -> dy = 0.300 -> exact dx = 0.300 * 1.153 / 2.803 = 0.1234
+    bx0, by0, bw, bh = 0.265, 0.398, 0.123, 0.300
+    ax_top.imshow(brain_img, extent=(bx0, bx0 + bw, by0, by0 + bh), aspect="auto", interpolation="lanczos", zorder=4)
+
+    # 3 crisp color-keyed mechanism callout tags beside the brain matching its exact 3 regions
+    brain_tags = [
+        (0.654, OURS, OURS_EDGE, OURS_FILL,
+         "皮层专家分区" if zh else "Cortical MoE",
+         "树突门控路由" if zh else "Dendritic Gate"),
+        (0.548, TEAL, TEAL_EDGE, TEAL_FILL,
+         "海马体记忆环" if zh else "Hippocampus",
+         "快权重持续记忆" if zh else "Fast-Weight Mem"),
+        (0.442, AMBER, AMBER_EDGE, AMBER_FILL,
+         "跨层连接通路" if zh else "Cross-Layer",
+         "64维残差聚合" if zh else "64-d DepthAttn"),
+    ]
+    tx0, tw, th = 0.394, 0.120, 0.088
+    for tyc, tc, te, tf, t1, t2 in brain_tags:
+        tyb = tyc - th / 2.0
+        rounded_box(ax_top, tx0, tyb, tw, th, fc=tf, ec=tc, lw=0.62, radius=0.006, zorder=4)
+        rounded_box(ax_top, tx0, tyb, 0.006, th, fc=tc, ec=tc, lw=0.1, radius=0.003, zorder=5)
+        ax_top.text(tx0 + 0.011, tyc + 0.018, t1, transform=ax_top.transAxes, ha="left", va="center",
+                    fontsize=5.55, fontweight="bold", color=te, zorder=6)
+        ax_top.text(tx0 + 0.011, tyc - 0.020, t2, transform=ax_top.transAxes, ha="left", va="center",
+                    fontsize=5.5, color=INK, zorder=6)
+
+    draw_arrow(ax_top, (0.522, 0.582), (0.538, 0.582), color=OURS_EDGE, lw=1.0, mscale=7.0)
+
+    # ---- Sub-Card 2 (x: 0.540..0.752): Modular Plug-Ins (Flat Pipeline Schematic) ----
+    rounded_box(ax_top, 0.540, 0.376, 0.212, 0.412, fc="#FFFFFF", ec=TEAL, lw=0.88, radius=0.010, zorder=3)
+    rounded_box(ax_top, 0.540, 0.720, 0.212, 0.068, fc=TEAL_FILL, ec=TEAL, lw=0.72, radius=0.008, zorder=4)
+    ax_top.text(
+        0.646, 0.754,
+        "2. 即插即用神经模块" if zh else "2. Plug-and-Play Modules",
+        transform=ax_top.transAxes, ha="center", va="center",
+        fontsize=5.85, fontweight="bold", color=TEAL_EDGE, zorder=5,
+    )
+    # 4 crisp stacked flat module blocks + curved amber DepthAttn skip arc on left
+    mod_blocks = [
+        (0.654, OURS_FILL, OURS, OURS_EDGE, "逐头门控 + 三抽头卷积" if zh else "Headwise Gate + Conv3"),
+        (0.576, OURS_FILL, OURS, OURS_EDGE, "SquaredReLU 稀疏 MoE" if zh else "SquaredReLU Sparse MoE"),
+        (0.498, TEAL_FILL, TEAL, TEAL_EDGE, "块长16快权重轨迹记忆" if zh else "Chunk-16 Fast-Weight"),
+        (0.420, TEAL_FILL, TEAL, TEAL_EDGE, "2/3-gram + 共享V + 复制头" if zh else "2/3-Gram + Shared-V + Copy"),
+    ]
+    mx0, mw, mh = 0.566, 0.180, 0.062
+    for myc, mfc, mec, mcol, mtxt in mod_blocks:
+        rounded_box(ax_top, mx0, myc - mh / 2.0, mw, mh, fc=mfc, ec=mec, lw=0.65, radius=0.006, zorder=4)
+        ax_top.text(mx0 + mw / 2.0, myc, mtxt, transform=ax_top.transAxes, ha="center", va="center",
+                    fontsize=5.5, fontweight="bold", color=mcol, zorder=5)
+    # Curved Amber cross-layer DepthAttention residual arc spanning blocks 4 -> 1
+    draw_arrow(ax_top, (0.562, 0.420), (0.562, 0.654), color=AMBER, lw=1.05, rad=-0.27, mscale=6.4)
+
+    draw_arrow(ax_top, (0.754, 0.582), (0.770, 0.582), color=TEAL_EDGE, lw=1.0, mscale=7.0)
+
+    # ---- Sub-Card 3 (x: 0.772..0.974): Hopper Hardware Co-Design ----
+    rounded_box(ax_top, 0.772, 0.376, 0.202, 0.412, fc="#FFFFFF", ec=AMBER, lw=0.88, radius=0.010, zorder=3)
+    rounded_box(ax_top, 0.772, 0.720, 0.202, 0.068, fc=AMBER_FILL, ec=AMBER, lw=0.72, radius=0.008, zorder=4)
+    ax_top.text(
+        0.873, 0.754,
+        "3. Hopper 软硬协同" if zh else "3. Hopper Co-Design",
+        transform=ax_top.transAxes, ha="center", va="center",
+        fontsize=5.85, fontweight="bold", color=AMBER_EDGE, zorder=5,
+    )
+    # Pure flat vector GPU silicon die icon on upper-left of Sub-Card 3
+    sx0, sy0, sw, sh = 0.788, 0.598, 0.044, 0.098
+    rounded_box(ax_top, sx0, sy0, sw, sh, fc=AMBER_FILL, ec=AMBER_EDGE, lw=0.85, radius=0.005, zorder=4)
+    # 3x3 tiny systolic array cells inside die
+    for r in range(3):
+        for c_i in range(3):
+            ax_top.add_patch(
+                FancyBboxPatch(
+                    (sx0 + 0.007 + c_i * 0.011, sy0 + 0.016 + r * 0.025), 0.008, 0.018,
+                    boxstyle="square,pad=0.0", facecolor=AMBER, edgecolor="white", lw=0.3, alpha=0.85, zorder=5,
+                )
+            )
+    # Tiny chip pins on 4 sides
+    for k_pin in range(3):
+        px = sx0 + 0.010 + k_pin * 0.012
+        ax_top.plot([px, px], [sy0 - 0.011, sy0], color=DARK_BORDER, lw=0.75, zorder=3)
+        ax_top.plot([px, px], [sy0 + sh, sy0 + sh + 0.011], color=DARK_BORDER, lw=0.75, zorder=3)
+        py = sy0 + 0.022 + k_pin * 0.026
+        ax_top.plot([sx0 - 0.006, sx0], [py, py], color=DARK_BORDER, lw=0.75, zorder=3)
+        ax_top.plot([sx0 + sw, sx0 + sw + 0.006], [py, py], color=DARK_BORDER, lw=0.75, zorder=3)
+
+    ax_top.text(0.844, 0.668, "H800 / H200", transform=ax_top.transAxes, ha="left", va="center",
+                fontsize=5.65, fontweight="bold", color=INK, zorder=5)
+    ax_top.text(0.844, 0.618, "无损算子融合" if zh else "Lossless Kernels", transform=ax_top.transAxes, ha="left", va="center",
+                fontsize=5.5, color=MUTED, zorder=5)
+
+    hw_pills = [
+        (0.542, TEAL_FILL, TEAL, TEAL_EDGE, "CUDA Graph + FA3", "8.8-10.7x"),
+        (0.474, AMBER_FILL, AMBER, AMBER_EDGE, "H200 INT8 融合" if zh else "H200 INT8 MoE", "7.65x"),
+        (0.408, OURS_FILL, OURS, OURS_EDGE, "H800 矩匹配稠密" if zh else "H800 Moment", "4.60x"),
+    ]
+    for hyc, hfc, hec, hcol, hlbl, hval in hw_pills:
+        rounded_box(ax_top, 0.782, hyc - 0.026, 0.182, 0.052, fc=hfc, ec=hec, lw=0.6, radius=0.005, zorder=4)
+        ax_top.text(0.790, hyc, hlbl, transform=ax_top.transAxes, ha="left", va="center",
+                    fontsize=5.5, color=INK, zorder=5)
+        ax_top.text(0.957, hyc, hval, transform=ax_top.transAxes, ha="right", va="center",
+                    fontsize=5.55, fontweight="bold", color=hcol, zorder=5)
+
+    # ---- BOTTOM STRIP INSIDE PACE (Ours): 5 Aligned Open-Source Backbone Target Cards ----
+    # Horizontal distribution bus from top pipeline down to the 5 target backbones (Nested-MoE style)
+    cards = [
+        ("InternLM3", "Dense GQA", "-6.8%", "3.58 ms", True),
+        ("Qwen3.5-0.8B", "Dense 3:1 GDN", "-5.5%", "3.01 ms", True),
+        ("Intern-S1-Pro", "MoE 64E", "-8.9%", "3.73 ms", False),
+        ("GLM-5.3-Flash", "MoE KDA+MLA", "-12.8%", "4.62 ms", False),
+        ("Qwen3.8-Flash-Next", "MoE 128E", "-7.0%", "4.71 ms", False),
+    ]
+    n_cards = len(cards)
+    strip_x0, strip_x1 = 0.258, 0.978
+    gap_c = 0.008
+    cw = (strip_x1 - strip_x0 - gap_c * (n_cards - 1)) / n_cards
+    centers = [strip_x0 + i * (cw + gap_c) + cw / 2.0 for i in range(n_cards)]
+
+    # Bus line + central feed arrow from Sub-Card 2
+    bus_y = 0.326
+    ax_top.plot([centers[0], centers[-1]], [bus_y, bus_y], color=AX_EDGE, lw=0.85, zorder=3)
+    ax_top.plot([0.646, 0.646], [0.376, bus_y], color=AX_EDGE, lw=0.85, zorder=3)
+    # Compact legend ticks on bus
+    rounded_box(ax_top, 0.264, 0.340, 0.010, 0.022, fc=TEAL, ec=TEAL_EDGE, lw=0.4, radius=0.002, zorder=4)
+    ax_top.text(0.278, 0.351, "Dense", transform=ax_top.transAxes, ha="left", va="center",
+                fontsize=5.5, fontweight="bold", color=TEAL_EDGE, zorder=5)
+    rounded_box(ax_top, 0.346, 0.340, 0.010, 0.022, fc=OURS, ec=OURS_EDGE, lw=0.4, radius=0.002, zorder=4)
+    ax_top.text(0.360, 0.351, "Sparse MoE", transform=ax_top.transAxes, ha="left", va="center",
+                fontsize=5.5, fontweight="bold", color=OURS_EDGE, zorder=5)
+
+    cy0, ch = 0.056, 0.214
+    for i, (cname, carch, cbpb, clat, is_dense) in enumerate(cards):
+        cx = strip_x0 + i * (cw + gap_c)
+        cxc = centers[i]
+        ac = TEAL if is_dense else OURS
+        ec = TEAL_EDGE if is_dense else OURS_EDGE
+        fc = TEAL_FILL if is_dense else OURS_FILL
+        draw_arrow(ax_top, (cxc, bus_y), (cxc, cy0 + ch + 0.004), color=ac, lw=0.9, mscale=6.2)
+        rounded_box(ax_top, cx, cy0, cw, ch, fc="#FFFFFF", ec=ec, lw=0.82, radius=0.009, zorder=4)
+        rounded_box(ax_top, cx, cy0 + ch - 0.068, cw, 0.068, fc=fc, ec=ec, lw=0.68, radius=0.007, zorder=5)
+        ax_top.text(cxc, cy0 + ch - 0.034, cname, transform=ax_top.transAxes, ha="center", va="center",
+                    fontsize=5.5 if len(cname) > 14 else 5.65, fontweight="bold", color=ec, zorder=6)
+        ax_top.text(cxc, cy0 + 0.112, carch, transform=ax_top.transAxes, ha="center", va="center",
+                    fontsize=5.5, color=MUTED, zorder=6)
+        # Bold BPB reduction + latency
+        ax_top.text(cxc, cy0 + 0.052, f"{cbpb}  |  {clat}", transform=ax_top.transAxes, ha="center", va="center",
+                    fontsize=5.55, fontweight="bold", color=INK, zorder=6)
+
+    # Bottom row: 3 quantitative panels (b), (c), (d) — exact preserved physical size (1.37 in height)
+    ax_b = fig.add_axes([0.056, 0.088, 0.258, 0.308])
+    ax_c = fig.add_axes([0.382, 0.088, 0.266, 0.308])
+    ax_d = fig.add_axes([0.718, 0.088, 0.268, 0.308])
 
     # ---- Panel (b): 4-Scale MoE Scaling Law ----
     style_boxed_axis(ax_b)
@@ -484,11 +598,11 @@ def build_hero_teaser(cross: dict, scaling: dict, lang: str, has_euro: bool, cjk
     ax_d.text(1.66, 1.103, "PACE 最优区" if zh else "PACE Pareto Zone", fontsize=5.55, fontweight="bold", color=OURS_EDGE, va="top", ha="left", zorder=2)
 
     base_offsets = {
-        "internlm3": (5.5, 5.5, "left", "bottom"),
-        "qwen3.5-0.8b": (0, -8.5, "center", "center"),
-        "intern-s1-pro": (6.0, -4.5, "left", "center"),
-        "glm-5.3-flash": (-4, 6.5, "right", "center"),
-        "qwen3.8-flash-next": (-4, -8.5, "right", "center"),
+        "internlm3": (1.5, 5.8, "left", "bottom"),
+        "qwen3.5-0.8b": (0.0, -8.2, "center", "center"),
+        "intern-s1-pro": (5.5, -2.5, "left", "center"),
+        "glm-5.3-flash": (-4.0, 6.2, "right", "center"),
+        "qwen3.8-flash-next": (0.0, -6.5, "center", "top"),
     }
     full_offsets = {
         "internlm3": (4.5, -2.0, "left", "top"),
@@ -521,7 +635,11 @@ def build_hero_teaser(cross: dict, scaling: dict, lang: str, has_euro: bool, cjk
         ax_d.scatter([x3], [y3], marker="o", s=28, facecolor=OURS, edgecolor="white", linewidth=0.65, zorder=6)
 
         dx0, dy0, ha0, va0 = base_offsets[bk]
-        ax_d.annotate(short_inline[bk], (x0, y0), xytext=(dx0, dy0), textcoords="offset points", ha=ha0, va=va0, fontsize=5.55, fontweight="bold", color=AMBER_EDGE, zorder=7)
+        ax_d.annotate(
+            short_inline[bk], (x0, y0), xytext=(dx0, dy0), textcoords="offset points",
+            ha=ha0, va=va0, fontsize=5.55, fontweight="bold", color=AMBER_EDGE, zorder=7,
+            bbox=dict(boxstyle="round,pad=0.04", facecolor="white", edgecolor="none", alpha=0.84),
+        )
         dx3, dy3, ha3, va3 = full_offsets[bk]
         ax_d.annotate(
             short_inline[bk], (x3, y3), xytext=(dx3, dy3), textcoords="offset points",
